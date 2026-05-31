@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>和榮華語中心 He Rong Chinese Language Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Noto+Sans+Myanmar:wght@300;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #D32F2F; /* 傳單主要紅色 */
+            --secondary-color: #FFC107; /* 傳單主要黃色 */
+            --dark-color: #212121;
+            --light-color: #F8F9FA;
+            --gray-color: #757575;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans Myanmar', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--dark-color);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .lang-options {
+            position: absolute;
+            right: 0;
+            top: 40px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            width: 130px;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .lang-options.show {
+            display: flex;
+        }
+
+        .lang-options button {
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .lang-options button:hover {
+            background: #f0f0f0;
+            color: var(--primary-color);
+        }
+
+        /* 主視覺區 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 60%, var(--secondary-color) 100%);
+            color: #ffffff;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .hero .badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* 核心特色 */
+        .notice-box {
+            background: #ffffff;
+            max-width: 800px;
+            margin: -30px auto 50px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            position: relative;
+            z-index: 10;
+        }
+
+        .notice-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* 課程內容 */
+        .courses {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        .course-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .course-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .course-card p {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        /* 講師資訊與聯絡方式 */
+        .footer-info {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .teacher-info h3, .contact-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .teacher-info p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+            font-size: 15px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 15px;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .contact-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-link i {
+            font-size: 20px;
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 34px; }
+            .hero h2 { font-size: 18px; }
+            .nav-container { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                和榮 <span id="nav-sub">華語中心</span>
+            </div>
+            <div class="lang-selector">
+                <button class="lang-btn" onclick="toggleDropdown()">
+                    <i class="fa-solid fa-globe"></i> <span id="current-lang">繁體中文</span> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="lang-options" id="langOptions">
+                    <button onclick="changeLang('zh-TW')">繁體中文</button>
+                    <button onclick="changeLang('en')">English</button>
+                    <button onclick="changeLang('zh-CN')">简体中文</button>
+                    <button onclick="changeLang('my')">မြန်မာဘာသာ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge" id="hero-badge">在地深耕 20 年專業華語教學</div>
+            <h1 id="hero-title">和榮華語中心</h1>
+            <h2 id="hero-subtitle">Chinese Language Center</h2>
+        </div>
+    </section>
+
+    <section class="notice-box">
+        <h3 id="notice-title">辦學宗旨</h3>
+        <p id="notice-desc">本中心為優質培育機構，以系統化、循序漸進的教學方法，致力於協助學生打下紮實的中文基礎，達致精通華語的目標。</p>
+    </section>
+
+    <section class="courses">
+        <h3 class="section-title" id="course-section-title">開設課程</h3>
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-number">01</div>
+                <h4 id="c1-title">HSK 檢定課程</h4>
+                <p id="c1-desc">針對漢語水平考試（HSK）進行系統化輔導與衝刺。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-number">02</div>
+                <h4 id="c2-title">常規漢語班</h4>
+                <p id="c2-desc">適合各階段學員，按部就班提升聽說讀寫能力。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-number">03</div>
+                <h4 id="c3-title">台灣學校同步課程</h4>
+                <p id="c3-desc">與台灣學校課程進度完美接軌的同步輔導教材。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-number">04</div>
+                <h4 id="c4-title">TOCFL 華語文能力測驗</h4>
+                <p id="c4-desc">台灣官方華語能力認證檢定專業備考班。</p>
+            </div>
+            <div class="course-card" style="grid-column: span 1;">
+                <div class="course-number">05</div>
+                <h4 id="c5-title">留學台灣專班 (3+4 / 2+4 等)</h4>
+                <p id="c5-desc">專為計畫前往台灣就讀 (3+4)、(2+4)、(0+4)、(1+4) 僑生專班之學員提供一對一及精緻化個案指導，確保每位學生皆能順利通過語文門檻。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-info">
+        <div class="footer-container">
+            <div class="teacher-info">
+                <h3 id="footer-t-title">專業師資團隊</h3>
+                <p id="t1"><strong>Zhang Jun Jen (張君健)</strong></p>
+                <p id="t1-sub">理學學士 (化學) & 育才漢語學校 (數學)</p>
+                <br>
+                <p id="t2"><strong>Daw Thida Win</strong></p>
+                <p id="t2-sub">專業資深華語教師，親自指導從幼兒園 (KG) 至初中階段學員</p>
+            </div>
+            <div class="contact-info">
+                <h3 id="footer-c-title">聯絡我們</h3>
+                <p style="margin-bottom: 15px; opacity: 0.8;" id="contact-welcome">歡迎來電諮詢報名：</p>
+                <a href="tel:09895208963" class="contact-link">
+                    <i class="fa-solid fa-phone"></i> 09-895 208 963
+                </a>
+                <a href="tel:0973017132" class="contact-link">
+                    <i class="fa-solid fa-phone"></i> 09-733 017 132
+                </a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 和榮華語中心 He Rong Chinese Language Center. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            'zh-TW': {
+                'current-lang': '繁體中文',
+                'nav-sub': '華語中心',
+                'hero-badge': '在地深耕 20 年專業華語教學',
+                'hero-title': '和榮華語中心',
+                'hero-subtitle': 'Chinese Language Center',
+                'notice-title': '辦學宗旨',
+                'notice-desc': '本中心為優質培育機構，以系統化、循序漸進的教學方法，致力於協助學生打下紮實的中文基礎，達致精通華語的目標。',
+                'course-section-title': '開設課程',
+                'c1-title': 'HSK 檢定課程',
+                'c1-desc': '針對漢語水平考試（HSK）進行系統化輔導與衝刺。',
+                'c2-title': '常規漢語班',
+                'c2-desc': '適合各階段學員，按部就班提升聽說讀寫能力。',
+                'c3-title': '台灣學校同步課程',
+                'c3-desc': '與台灣學校課程進度完美接軌的同步輔導教材。',
+                'c4-title': 'TOCFL 華語文能力測驗',
+                'c4-desc': '台灣官方華語能力認證檢定專業備考班。',
+                'c5-title': '留學台灣專班 (3+4 / 2+4 等)',
+                'c5-desc': '專為計畫前往台灣就讀 (3+4)、(2+4)、(0+4)、(1+4) 僑生專班之學員提供一對一及精緻化個案指導，確保每位學生皆能順利通過語文門檻。',
+                'footer-t-title': '專業師資團隊',
+                't1-sub': '理學學士 (化學) & 育才漢語學校 (數學)',
+                't2-sub': '專業資深華語教師，親自指導從幼兒園 (KG) 至初中階段學員',
+                'footer-c-title': '聯絡我們',
+                'contact-welcome': '歡迎來電諮詢報名：'
+            },
+            'en': {
+                'current-lang': 'English',
+                'nav-sub': 'Chinese Language Center',
+                'hero-badge': '20 Years of Professional Chinese Teaching',
+                'hero-title': 'He Rong Chinese Center',
+                'hero-subtitle': 'Chinese Language Center',
+                'notice-title': 'Our Mission',
+                'notice-desc': 'We are a high-quality educational center dedicated to helping students build a solid foundation in Chinese and achieve fluency through systematic and step-by-step teaching methods.',
+                'course-section-title': 'Our Courses',
+                'c1-title': 'HSK Preparation Course',
+                'c1-desc': 'Systematic tutoring and intensive training for the HSK Proficiency Test.',
+                'c2-title': 'Regular Chinese Classes',
+                'c2-desc': 'Suitable for students of all stages, improving listening, speaking, reading, and writing step-by-step.',
+                'c3-title': 'Taiwan School Curriculum Sync',
+                'c3-desc': 'Synchronized supplementary teaching materials perfectly aligned with Taiwan school progress.',
+                'c4-title': 'TOCFL Test Course',
+                'c4-desc': 'Professional preparation class for Taiwan\'s official Test of Chinese as a Foreign Language.',
+                'c5-title': 'Study in Taiwan Program (3+4 / 2+4 etc.)',
+                'c5-desc': 'Specially designed for students planning to study in Taiwan (3+4, 2+4, 0+4, 1+4) program, providing one-on-one personalized guidance to ensure every student successfully passes the language threshold.',
+                'footer-t-title': 'Professional Teaching Team',
+                't1-sub': 'B.Sc, (Chem;) & Yu Cheng Chinese School (Math)',
+                't2-sub': 'Experienced native teacher, personally teaching from Kindergarten (KG) to Middle School level.',
+                'footer-c-title': 'Contact Us',
+                'contact-welcome': 'Welcome to call for enrollment inquiries:'
+            },
+            'zh-CN': {
+                'current-lang': '简体中文',
+                'nav-sub': '华语中心',
+                'hero-badge': '在地深耕 20 年专业华语教学',
+                'hero-title': '和荣华语中心',
+                'hero-subtitle': 'Chinese Language Center',
+                'notice-title': '办学宗旨',
+                'notice-desc': '本中心为优质培育机构，以系统化、循序渐进的教学方法，致力于协助学生打下扎实的中文基础，达致精通华语的目标。',
+                'course-section-title': '开设课程',
+                'c1-title': 'HSK 检定课程',
+                'c1-desc': '针对汉语水平考试（HSK）进行系统化辅导与冲刺。',
+                'c2-title': '常规汉语班',
+                'c2-desc': '适合各阶段学员，按部就班提升听说读写能力。',
+                'c3-title': '台湾学校同步课程',
+                'c3-desc': '与台湾学校课程进度完美接轨的同步辅导教材。',
+                'c4-title': 'TOCFL 华语文能力测验',
+                'c4-desc': '台湾官方华语能力认证检定专业備考班。',
+                'c5-title': '留学台湾专班 (3+4 / 2+4 等)',
+                'c5-desc': '专为计划前往台湾就读 (3+4)、(2+4)、(0+4)、(1+4) 侨生专班之学员提供一对一及精致化个案指导，确保每位学生皆能顺利通过语文门槛。',
+                'footer-t-title': '专业师资团队',
+                't1-sub': '理学学士 (化学) & 育才汉语学校 (数学)',
+                't2-sub': '专业资深华语教师，亲自指导从幼儿园 (KG) 至初中阶段学员',
+                'footer-c-title': '联络我们',
+                'contact-welcome': '欢迎来电咨询报名：'
+            },
+            'my': {
+                'current-lang': 'မြန်မာဘာသာ',
+                'nav-sub': 'တရုတ်စာသင်တန်းကျောင်း',
+                'hero-badge': 'နှစ်ပေါင်း (၂၀) တိုင် ရပ်တည်လာသော ဝါရင့်တရုတ်စာသင်တန်း',
+                'hero-title': '和榮 တရုတ်စာဗဟိုဌာန',
+                'hero-subtitle': 'Chinese Language Center',
+                'notice-title': 'ရည်ရွယ်ချက်',
+                'notice-desc': 'တရုတ်စာမပြတ် အခြေခံကျကျ နည်းစနစ်မှန်မှန်ဖြင့် တတ်မြောက်အောင် သင်ကြားပေးသည့် သင်တန်းကောင်းတစ်ခုဖြစ်ပါသည်။',
+                'course-section-title': 'ဖွင့်လှစ်ထားသော သင်တန်းများ',
+                'c1-title': 'HSK သင်ခန်းစာ',
+                'c1-desc': 'HSK စာမေးပွဲအတွက် စနစ်တကျ ပြင်ဆင်ပေးခြင်း။',
+                'c2-title': '漢語 အတန်းလိုက်သင်ခန်းစာများ',
+                'c2-desc': 'အဆင့်ဆင့် တရုတ်စာ ကျွမ်းကျင်လာစေရန် အတန်းလိုက် သင်ကြားပေးခြင်း။',
+                'c3-title': 'ထိုင်ဝမ်ကျောင်းအတန်းလိုက်သင်ခန်းစာများ',
+                'c3-desc': 'ထိုင်ဝမ်ကျောင်းသင်ရိုးညွှန်းတမ်းအတိုင်း သင်ကြားပေးခြင်း။',
+                'c4-title': 'TOCFL သင်ခန်းစာများ (華語測試)',
+                'c4-desc': 'ထိုင်ဝမ်အစိုးရအသိအမှတ်ပြု華語စစ်ဆေးမှုအတွက် အထူးအတန်း။',
+                'c5-title': 'ထိုင်ဝမ်သွားလိုသူများအတွက် အထူးအတန်း (3+4), (2+4)...',
+                'c5-desc': '(3+4) , (2+4) , (0+4) , (1+4) ထိုင်ဝမ်သွားလိုသည့် သူများကိုလည်း ထိုင်ဝမ်စာများကို တစ်ဦးချင်း တတ်မြောက်အောင် သင်ကြားပေးနေပါသည်။',
+                'footer-t-title': 'ဆရာ/ဆရာမများ',
+                't1-sub': 'B.Sc, (Chem;) & Yu Cheng Chinese School (Math)',
+                't2-sub': 'ဝါရင့် ဆရာမ ကိုယ်တိုင် KG မှစ၍ အလယ်တန်း အထိ လက်ခံသင်ကြားပေးနေပါသည်။',
+                'footer-c-title': 'ဆက်သွယ်ရန်',
+                'contact-welcome': 'သင်တန်းအပ်နှံရန် ဖုန်းဖြင့် ဆက်သွယ်နိုင်ပါသည်-'
+            }
+        };
+
+        function toggleDropdown() {
+            document.getElementById('langOptions').classList.toggle('show');
+        }
+
+        function changeLang(lang) {
+            // 更新目前顯示語言文字
+            document.getElementById('current-lang').innerText = translations[lang]['current-lang'];
+            
+            // 遍歷並替換所有文本
+            for (let key in translations[lang]) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.innerText = translations[lang][key];
+                }
+            }
+            
+            // 關閉下拉選單
+            document.getElementById('langOptions').classList.remove('show');
+            // 同步更改 HTML lang 屬性
+            document.documentElement.lang = lang;
+        }
+
+        // 點擊空白處關閉下拉選單
+        window.onclick = function(event) {
+            if (!event.target.matches('.lang-btn') && !event.target.matches('.fa-globe') && !event.target.matches('.fa-chevron-down') && !event.target.matches('#current-lang')) {
+                const dropdowns = document.getElementsByClassName("lang-options");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    let openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
